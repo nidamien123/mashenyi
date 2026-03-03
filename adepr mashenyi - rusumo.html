@@ -1,0 +1,1388 @@
+
+<!-- saved from url=(0060)file:///C:/Users/EAVKIVUMU/Desktop/jeannette%20ruth/anh.html -->
+<html lang="rw"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"></head><body>None selected
+
+Skip to content
+Using Gmail with screen readers
+Conversations
+4% of 15 GB used
+Terms · Privacy · Program Policies
+Last account activity: 0 minutes ago
+Open in 1 other location · Details
+
+
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADEPR Mashenyi - Rusumo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a1929 0%, #1a2b3c 100%);
+            color: #fff;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 25, 41, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            padding: 1rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #c9a227;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c9a227, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: all 0.3s;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(201, 162, 39, 0.3);
+        }
+
+        .nav-links a:hover {
+            background: #c9a227;
+            color: #0a1929;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(201, 162, 39, 0.3);
+            border-color: #c9a227;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 2rem;
+            color: #c9a227;
+            cursor: pointer;
+        }
+
+        /* Language switcher */
+        .lang-switcher {
+            display: flex;
+            gap: 0.5rem;
+            margin-left: 1.5rem;
+        }
+        .lang-btn {
+            background: transparent;
+            border: 1px solid #c9a227;
+            color: #fff;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .lang-btn.active {
+            background: #c9a227;
+            color: #0a1929;
+        }
+        .lang-btn:hover {
+            background: #c9a227;
+            color: #0a1929;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(10, 25, 41, 0.7), rgba(10, 25, 41, 0.8)), 
+                        url('https://images.unsplash.com/photo-1548624313-0396c75e4b1a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 2rem;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            animation: fadeInUp 1.5s ease;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff, #c9a227);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #e0e0e0;
+            font-style: italic;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-btn {
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .hero-btn-primary {
+            background: linear-gradient(135deg, #c9a227, #ffd700);
+            color: #0a1929;
+            box-shadow: 0 10px 30px rgba(201, 162, 39, 0.4);
+        }
+
+        .hero-btn-primary:hover {
+            transform: scale(1.1);
+            box-shadow: 0 20px 40px rgba(201, 162, 39, 0.6);
+        }
+
+        .hero-btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #c9a227;
+        }
+
+        .hero-btn-secondary:hover {
+            background: #c9a227;
+            color: #0a1929;
+            transform: scale(1.1);
+        }
+
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            flex: 1;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            color: #fff;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, #c9a227, #ffd700);
+            border-radius: 2px;
+        }
+
+        .section-title::after {
+            content: '✝️';
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5rem;
+            color: #c9a227;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(201, 162, 39, 0.2);
+            border-radius: 30px;
+            padding: 2.5rem;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, #c9a227, #ffd700);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-20px) scale(1.02);
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.5);
+            border-color: #c9a227;
+        }
+
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            font-size: 2rem;
+            color: #c9a227;
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: #e0e0e0;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .location-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin: 3rem 0;
+        }
+
+        .map-container {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 30px;
+            overflow: hidden;
+            border: 1px solid rgba(201, 162, 39, 0.2);
+            height: 450px;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a2b3c, #2c3e50);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .map-icon {
+            font-size: 5rem;
+            color: #c9a227;
+        }
+
+        .map-text {
+            font-size: 1.5rem;
+            color: #fff;
+            text-align: center;
+        }
+
+        .map-details {
+            font-size: 1.2rem;
+            color: #e0e0e0;
+            text-align: center;
+            max-width: 80%;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 30px;
+            padding: 2.5rem;
+            border: 1px solid rgba(201, 162, 39, 0.2);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: rgba(201, 162, 39, 0.1);
+            border-radius: 15px;
+        }
+
+        .info-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #c9a227, #ffd700);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #0a1929;
+        }
+
+        .info-content h4 {
+            color: #c9a227;
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-content p {
+            color: #fff;
+            font-size: 1.1rem;
+        }
+
+        /* Forms */
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 3rem;
+            border-radius: 30px;
+            border: 1px solid rgba(201, 162, 39, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1.2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(201, 162, 39, 0.2);
+            border-radius: 15px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #c9a227;
+            box-shadow: 0 0 30px rgba(201, 162, 39, 0.3);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #888;
+        }
+
+        .form-group select option {
+            background: #0a1929;
+            color: #fff;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, #c9a227, #ffd700);
+            border: none;
+            border-radius: 15px;
+            color: #0a1929;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(201, 162, 39, 0.4);
+        }
+        .ai-chat {
+            margin: 4rem 0;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 30px;
+            overflow: hidden;
+            border: 1px solid rgba(201, 162, 39, 0.2);
+        }
+
+        .ai-header {
+            background: linear-gradient(135deg, #c9a227, #ffd700);
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .ai-header h3 {
+            color: #0a1929;
+            font-size: 1.5rem;
+        }
+
+        .chat-messages {
+            height: 500px;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .message {
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            background: #c9a227;
+            color: #0a1929;
+            font-weight: 500;
+        }
+
+        .message.bot .message-content {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid #c9a227;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 1px solid rgba(201, 162, 39, 0.2);
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(201, 162, 39, 0.2);
+            border-radius: 15px 0 0 15px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .chat-input input:focus {
+            outline: none;
+            border-color: #c9a227;
+        }
+
+        .chat-input button {
+            padding: 1rem 2rem;
+            background: #c9a227;
+            border: none;
+            border-radius: 0 15px 15px 0;
+            color: #0a1929;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .chat-input button:hover {
+            background: #ffd700;
+        }
+
+        .quick-questions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .quick-btn {
+            padding: 0.8rem 1.5rem;
+            background: rgba(201, 162, 39, 0.2);
+            border: 1px solid #c9a227;
+            border-radius: 50px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .quick-btn:hover {
+            background: #c9a227;
+            color: #0a1929;
+        }
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 4rem 2rem 2rem;
+            margin-top: 2rem;
+            width: 100%;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+        }
+
+        .footer-col h4 {
+            color: #c9a227;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-col p {
+            color: #e0e0e0;
+            line-height: 1.8;
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col i {
+            color: #c9a227;
+            margin-right: 0.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: rgba(201, 162, 39, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #c9a227;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: #c9a227;
+            color: #0a1929;
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 3rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(201, 162, 39, 0.2);
+            color: #888;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: #0a1929;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 3rem;
+                transition: left 0.3s;
+                gap: 1rem;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links a {
+                width: 80%;
+                text-align: center;
+                padding: 1rem;
+                font-size: 1.2rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .hero-content p {
+                font-size: 1.5rem;
+            }
+
+            .location-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-container {
+                padding: 2rem;
+            }
+        }
+    </style>
+
+
+    <!-- Navigation + Language Switcher -->
+    <nav class="navbar">
+        <div class="logo-text" data-i18n="logo">ADEPR MASHENYI</div>
+        <div class="menu-toggle">☰</div>
+        <ul class="nav-links">
+            <li><a onclick="showSection(&#39;home&#39;)" data-i18n="nav_home">Home</a></li>
+            <li><a onclick="showSection(&#39;about&#39;)" data-i18n="nav_about">About</a></li>
+            <li><a onclick="showSection(&#39;programs&#39;)" data-i18n="nav_programs">Programs</a></li>
+            <li><a onclick="showSection(&#39;ministries&#39;)" data-i18n="nav_ministries">Ministries</a></li>
+            <li><a onclick="showSection(&#39;location&#39;)" data-i18n="nav_location">Location</a></li>
+            <li><a onclick="showSection(&#39;contact&#39;)" data-i18n="nav_contact">Contact</a></li>
+            <li class="lang-switcher">
+                <button class="lang-btn active" onclick="switchLanguage(&#39;rw&#39;)">Kiny</button>
+                <button class="lang-btn" onclick="switchLanguage(&#39;en&#39;)">Eng</button>
+                <button class="lang-btn" onclick="switchLanguage(&#39;fr&#39;)">Fr</button>
+            </li>
+        </ul>
+    </nav>
+    <div class="main-content" id="mainContent">
+        <section id="home" style="display: block;">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 data-i18n="hero_title">ADEPR Mashenyi</h1>
+                    <p data-i18n="hero_subtitle">"Urukundo rw'Imana ni rwo rubatsi" - 1 Yohana 4:16</p>
+                    <div class="hero-buttons">
+                        <button class="hero-btn hero-btn-primary" onclick="showSection(&#39;about&#39;)" data-i18n="hero_btn1">Menya Byinshi</button>
+                        <button class="hero-btn hero-btn-secondary" onclick="showSection(&#39;contact&#39;)" data-i18n="hero_btn2">Twandikire</button>
+                        <button class="hero-btn hero-btn-secondary" onclick="openAI()" data-i18n="hero_btn3">Baza AI</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="about" style="display: none;">
+            <h2 class="section-title" data-i18n="about_title">About ADEPR Mashenyi</h2>
+            
+            <div class="grid-container">
+                <div class="card">
+                    <div class="card-icon">📜</div>
+                    <h3 data-i18n="about_card1_title">Amateka Yacu</h3>
+                    <p data-i18n="about_card1_text">ADEPR Mashenyi yashinzwe mu mwaka wa 2000 hafi ya Rusumo. Itorero ryacu ryegereye ngororero, rikorera Imana mu mahoro n'urukundo.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎯</div>
+                    <h3 data-i18n="about_card2_title">Inshingano Zacu</h3>
+                    <p data-i18n="about_card2_text">Gukwirakwiza ubutumwa bwiza bwa Yesu Kristo mu karere ka Rusumo no gufasha abatishoboye muri gahunda z'itorero.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🙏</div>
+                    <h3 data-i18n="about_card3_title">Ibyo Twizera</h3>
+                    <p data-i18n="about_card3_text">Twizera Imana Data, Yesu Kristo Umwana we, na Mwuka Wera. Dukurikiza inyigisho za Bibiliya n'urukundo rw'Imana.</p>
+                </div>
+            </div>
+        </section>
+        <section id="programs" style="display: none;">
+            <h2 class="section-title" data-i18n="programs_title">Gahunda z'Icyumweru</h2>
+            
+            <div class="grid-container">
+                <div class="card">
+                    <div class="card-icon">⏰</div>
+                    <h3 data-i18n="programs_card1_title">Amasengesho yo ku Gitondo</h3>
+                    <p data-i18n="programs_card1_text">Kuwa Mbere - Kuwa Gatanu: 5:00-6:00</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🌙</div>
+                    <h3 data-i18n="programs_card2_title">Amasengesho yo nimugoroba</h3>
+                    <p data-i18n="programs_card2_text">Kuwa Gatandatu: 18:00 20:00</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🙏</div>
+                    <h3 data-i18n="programs_card3_title">Misa ya Mugaragero</h3>
+                    <p data-i18n="programs_card3_text">Ku Cyumweru 9:00-12:00</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🤝</div>
+                    <h3 data-i18n="programs_card4_title">Gutabara Abatishoboye</h3>
+                    <p data-i18n="programs_card4_text">Ku Wa Gatatu 15:00-17:00</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🌟</div>
+                    <h3 data-i18n="programs_card5_title">Urubyiruko</h3>
+                    <p data-i18n="programs_card5_text">Ku Wa Gatanu 17:00-20:00</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ministries Section -->
+        <section id="ministries" style="display: none;">
+            <h2 class="section-title" data-i18n="ministries_title">Inshingano z'Itorero</h2>
+            
+            <div class="grid-container">
+                <div class="card">
+                    <div class="card-icon">🎵</div>
+                    <h3 data-i18n="ministries_card1_title">Kwaya</h3>
+                    <p data-i18n="ministries_card1_text">Ihuriro ry'abacuranzi:kucyumweru 15:00-16:00</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">👩</div>
+                    <h3 data-i18n="ministries_card2_title">Abagore</h3>
+                    <p data-i18n="ministries_card2_text">Gahunda y'abagore: Ku Wa Gatandatu 14:00-16:00</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">👨</div>
+                    <h3 data-i18n="ministries_card3_title">Abagabo</h3>
+                    <p data-i18n="ministries_card3_text">Gusangira n'abagabo: Ku Wa Gatatu 18:00-20:00</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🧒</div>
+                    <h3 data-i18n="ministries_card4_title">Abana</h3>
+                    <p data-i18n="ministries_card4_text">Sunday School: Ku Cyumweru 10:00-11:30</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">👴</div>
+                    <h3 data-i18n="ministries_card5_title">Abakekuru n'Abasaza</h3>
+                    <p data-i18n="ministries_card5_text">Gahunda y'abakekuru: Ku Wa Kane 14:00-16:00</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💒</div>
+                    <h3 data-i18n="ministries_card6_title">Ubukwe n'Imibano</h3>
+                    <p data-i18n="ministries_card6_text">Kujyanama abashakanye: Ku Wa Mbere 17:00-19:00</p>
+                </div>
+            </div>
+        </section>
+        <section id="location" style="display: none;">
+            <h2 class="section-title" data-i18n="location_title">Aho duherereye</h2>
+            
+            <div class="location-container">
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <div class="map-icon">📍</div>
+                        <div class="map-text" data-i18n="map_name">ADEPR Mashenyi</div>
+                        <div class="map-details" data-i18n="map_details">Gatumba To Rusumo&lt;br&gt;Gatumba, Rusumo</div>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div class="info-content">
+                            <h4 data-i18n="info_address_title">Address</h4>
+                            <p data-i18n="info_address">Gatumba To Rusumo</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">📞</div>
+                        <div class="info-content">
+                            <h4 data-i18n="info_phone_title">Telefoni</h4>
+                            <p>+250 7XXXXXXX<br>+250 7XXXXXXX</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">✉️</div>
+                        <div class="info-content">
+                            <h4 data-i18n="info_email_title">Email</h4>
+                            <p>adeprmasyenyi@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">⏰</div>
+                        <div class="info-content">
+                            <h4 data-i18n="info_hours_title">Amasaha</h4>
+                            <p data-i18n="info_hours">Kuwa Mbere - Kuwa Gatanu: 05:00 - 06:00&lt;br&gt;Ku Cyumweru: 08:00 - 12:00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="contact" style="display: none;">
+            <h2 class="section-title" data-i18n="contact_title">Twandikire</h2>
+            
+            <div class="form-container">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <input type="text" data-i18n-placeholder="contact_name" placeholder="Amazina yawe" required="">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" data-i18n-placeholder="contact_email" placeholder="Email yawe" required="">
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" data-i18n-placeholder="contact_phone" placeholder="Telefoni">
+                    </div>
+                    <div class="form-group">
+                        <select required="" data-i18n-options="contact_reason">
+                            <option value="reason">Impamvu yo kutwandikira</option>
+                            <option value="baptism">Kubatiza</option>
+                            <option value="marriage">Gukwa</option>
+                            <option value="wedding">Ubukwe</option>
+                            <option value="support">Ubushobozi</option>
+                            <option value="problem">Ikibazo</option>
+                            <option value="other">Ikindi</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea rows="5" data-i18n-placeholder="contact_message" placeholder="Ubutumwa bwawe" required=""></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn" data-i18n="contact_submit">Ohereza ubutumwa</button>
+                </form>
+            </div>
+            <div class="ai-chat" id="aiChat">
+                <div class="ai-header">
+                    <span style="font-size: 2rem;">🤖</span>
+                    <h3 data-i18n="ai_title">AI Assistant - Ndi hano kugufasha 24/7!</h3>
+                </div>
+                <div class="quick-questions">
+                    <button class="quick-btn" onclick="askAI(&#39;Ibihe bya misa&#39;)" data-i18n="quick1">⏰ Ibihe bya misa</button>
+                    <button class="quick-btn" onclick="askAI(&#39;ubukwe&#39;)" data-i18n="quick2">💒 Ubukwe</button>
+                    <button class="quick-btn" onclick="askAI(&#39;kubatiza&#39;)" data-i18n="quick3">💧 Kubatiza</button>
+                    <button class="quick-btn" onclick="askAI(&#39;address&#39;)" data-i18n="quick4">📍 Address</button>
+                    <button class="quick-btn" onclick="askAI(&#39;gahunda&#39;)" data-i18n="quick5">📅 Gahunda</button>
+                    <button class="quick-btn" onclick="askAI(&#39;ubushobozi&#39;)" data-i18n="quick6">💰 Gutanga</button>
+                    <button class="quick-btn" onclick="askAI(&#39;amasengesho&#39;)" data-i18n="quick7">🙏 Amasengesho</button>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot">
+                        <div class="message-content" data-i18n="ai_welcome">Muraho! Ndi AI Assistant wa ADEPR Masyenyi. <br>Nshobora kukubwira ibijyanye na:<br>• Misa n'amasaha<br>• Ubukwe no kubatiza<br>• Gahunda zose z'itorero<br>• Aho duherereye (Gatumba,Rusumo)<br>• Amasengesho<br>• N'ibindi byinshi!<br><br>Mbaza ikibazo icyo ari cyo cyose!</div>
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="userInput" data-i18n-placeholder="ai_placeholder" placeholder="Andika ikibazo cyawe hano..." onkeypress="if(event.key===&#39;Enter&#39;) sendMessage()">
+                    <button onclick="sendMessage()" data-i18n="ai_send">Ohereza</button>
+                </div>
+            </div>
+        </section>
+    </div>
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4 data-i18n="footer_church_name">ADEPR Masyenyi</h4>
+                <p data-i18n="footer_motto">✝️ "Urukundo rw'Imana ni rwo rubatsi"</p>
+                <p data-i18n="footer_address">📍 Gatumba To Rusumo</p>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer_contact">Contact</h4>
+                <p data-i18n="footer_address2">📍 Gatumba TO Rusumo</p>
+                <p>📞 +250 7xxxxxxxxx</p>
+                <p>✉️ adeprmasyenyi@gmail.com</p>
+                <p data-i18n="footer_hours">⏰ Mon-Fri: 8:00-17:00</p>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer_quicklinks">Quick Links</h4>
+                <p><a onclick="showSection(&#39;about&#39;)" style="cursor: pointer; color: #e0e0e0;" data-i18n="footer_about">About</a></p>
+                <p><a onclick="showSection(&#39;programs&#39;)" style="cursor: pointer; color: #e0e0e0;" data-i18n="footer_programs">Programs</a></p>
+                <p><a onclick="showSection(&#39;location&#39;)" style="cursor: pointer; color: #e0e0e0;" data-i18n="footer_location">Location</a></p>
+                <p><a onclick="showSection(&#39;contact&#39;)" style="cursor: pointer; color: #e0e0e0;" data-i18n="footer_contact_link">Contact</a></p>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer_follow">Follow Us</h4>
+                <div class="social-links">
+                    <a href="file:///C:/Users/EAVKIVUMU/Desktop/jeannette%20ruth/anh.html#" class="social-link">📘</a>
+                    <a href="file:///C:/Users/EAVKIVUMU/Desktop/jeannette%20ruth/anh.html#" class="social-link">📷</a>
+                    <a href="file:///C:/Users/EAVKIVUMU/Desktop/jeannette%20ruth/anh.html#" class="social-link">🐦</a>
+                    <a href="file:///C:/Users/EAVKIVUMU/Desktop/jeannette%20ruth/anh.html#" class="social-link">▶️</a>
+                    <a href="file:///C:/Users/EAVKIVUMU/Desktop/jeannette%20ruth/anh.html#" class="social-link">💬</a>
+                </div>
+                <p style="margin-top: 2rem;">📱 WhatsApp: +250 7xxxxxxxx</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p data-i18n="copyright">© 2025 ADEPR Masyenyi - Rusumo - Uburenganzira bwose bwabitswe</p>
+            <p style="margin-top: 1rem;" data-i18n="copyright_location">Gatumba to Rusumo ✝️</p>
+        </div>
+    </footer>
+
+    <script>
+        // Language translations
+        const translations = {
+            rw: {
+                logo: 'ADEPR MASHENYI',
+                nav_home: 'Home',
+                nav_about: 'About',
+                nav_programs: 'Programs',
+                nav_ministries: 'Ministries',
+                nav_location: 'Location',
+                nav_contact: 'Contact',
+                hero_title: 'ADEPR Mashenyi',
+                hero_subtitle: '"Urukundo rw\'Imana ni rwo rubatsi" - 1 Yohana 4:16',
+                hero_btn1: 'Menya Byinshi',
+                hero_btn2: 'Twandikire',
+                hero_btn3: 'Baza AI',
+                about_title: 'About ADEPR Mashenyi',
+                about_card1_title: 'Amateka Yacu',
+                about_card1_text: 'ADEPR Mashenyi yashinzwe mu mwaka wa 2000 hafi ya Rusumo. Itorero ryacu ryegereye ngororero, rikorera Imana mu mahoro n\'urukundo.',
+                about_card2_title: 'Inshingano Zacu',
+                about_card2_text: 'Gukwirakwiza ubutumwa bwiza bwa Yesu Kristo mu karere ka Rusumo no gufasha abatishoboye muri gahunda z\'itorero.',
+                about_card3_title: 'Ibyo Twizera',
+                about_card3_text: 'Twizera Imana Data, Yesu Kristo Umwana we, na Mwuka Wera. Dukurikiza inyigisho za Bibiliya n\'urukundo rw\'Imana.',
+                programs_title: 'Gahunda z\'Icyumweru',
+                programs_card1_title: 'Amasengesho yo ku Gitondo',
+                programs_card1_text: 'Kuwa Mbere - Kuwa Gatanu: 5:00-6:00',
+                programs_card2_title: 'Amasengesho yo nimugoroba',
+                programs_card2_text: 'Kuwa Gatandatu: 18:00 20:00',
+                programs_card3_title: 'Misa ya Mugaragero',
+                programs_card3_text: 'Ku Cyumweru 9:00-12:00',
+                programs_card4_title: 'Gutabara Abatishoboye',
+                programs_card4_text: 'Ku Wa Gatatu 15:00-17:00',
+                programs_card5_title: 'Urubyiruko',
+                programs_card5_text: 'Ku Wa Gatanu 17:00-20:00',
+                ministries_title: 'Inshingano z\'Itorero',
+                ministries_card1_title: 'Kwaya',
+                ministries_card1_text: 'Ihuriro ry\'abacuranzi:kucyumweru 15:00-16:00',
+                ministries_card2_title: 'Abagore',
+                ministries_card2_text: 'Gahunda y\'abagore: Ku Wa Gatandatu 14:00-16:00',
+                ministries_card3_title: 'Abagabo',
+                ministries_card3_text: 'Gusangira n\'abagabo: Ku Wa Gatatu 18:00-20:00',
+                ministries_card4_title: 'Abana',
+                ministries_card4_text: 'Sunday School: Ku Cyumweru 10:00-11:30',
+                ministries_card5_title: 'Abakekuru n\'Abasaza',
+                ministries_card5_text: 'Gahunda y\'abakekuru: Ku Wa Kane 14:00-16:00',
+                ministries_card6_title: 'Ubukwe n\'Imibano',
+                ministries_card6_text: 'Kujyanama abashakanye: Ku Wa Mbere 17:00-19:00',
+                location_title: 'Aho duherereye',
+                map_name: 'ADEPR Mashenyi',
+                map_details: 'Gatumba To Rusumo<br>Gatumba, Rusumo',
+                info_address_title: 'Address',
+                info_address: 'Gatumba To Rusumo',
+                info_phone_title: 'Telefoni',
+                info_email_title: 'Email',
+                info_hours_title: 'Amasaha',
+                info_hours: 'Kuwa Mbere - Kuwa Gatanu: 05:00 - 06:00<br>Ku Cyumweru: 08:00 - 12:00',
+                contact_title: 'Twandikire',
+                contact_name: 'Amazina yawe',
+                contact_email: 'Email yawe',
+                contact_phone: 'Telefoni',
+                contact_reason: ['Impamvu yo kutwandikira','Kubatiza','Gukwa','Ubukwe','Ubushobozi','Ikibazo','Ikindi'],
+                contact_message: 'Ubutumwa bwawe',
+                contact_submit: 'Ohereza ubutumwa',
+                ai_title: 'AI Assistant - Ndi hano kugufasha 24/7!',
+                quick1: '⏰ Ibihe bya misa',
+                quick2: '💒 Ubukwe',
+                quick3: '💧 Kubatiza',
+                quick4: '📍 Address',
+                quick5: '📅 Gahunda',
+                quick6: '💰 Gutanga',
+                quick7: '🙏 Amasengesho',
+                ai_welcome: 'Muraho! Ndi AI Assistant wa ADEPR Masyenyi. \nNshobora kukubwira ibijyanye na:\n• Misa n\'amasaha\n• Ubukwe no kubatiza\n• Gahunda zose z\'itorero\n• Aho duherereye (Gatumba,Rusumo)\n• Amasengesho\n• N\'ibindi byinshi!\n\nMbaza ikibazo icyo ari cyo cyose!',
+                ai_placeholder: 'Andika ikibazo cyawe hano...',
+                ai_send: 'Ohereza',
+                footer_church_name: 'ADEPR Masyenyi',
+                footer_motto: '✝️ "Urukundo rw\'Imana ni rwo rubatsi"',
+                footer_address: '📍 Gatumba To Rusumo',
+                footer_contact: 'Contact',
+                footer_address2: '📍 Gatumba TO Rusumo',
+                footer_hours: '⏰ Mon-Fri: 8:00-17:00',
+                footer_quicklinks: 'Quick Links',
+                footer_about: 'About',
+                footer_programs: 'Programs',
+                footer_location: 'Location',
+                footer_contact_link: 'Contact',
+                footer_follow: 'Follow Us',
+                copyright: '© 2025 ADEPR Masyenyi - Rusumo - Uburenganzira bwose bwabitswe',
+                copyright_location: 'Gatumba to Rusumo ✝️',
+            },
+            en: {
+                logo: 'ADEPR MASHENYI',
+                nav_home: 'Home',
+                nav_about: 'About',
+                nav_programs: 'Programs',
+                nav_ministries: 'Ministries',
+                nav_location: 'Location',
+                nav_contact: 'Contact',
+                hero_title: 'ADEPR Mashenyi',
+                hero_subtitle: '"The love of God is our foundation" - 1 John 4:16',
+                hero_btn1: 'Learn More',
+                hero_btn2: 'Contact Us',
+                hero_btn3: 'Ask AI',
+                about_title: 'About ADEPR Mashenyi',
+                about_card1_title: 'Our History',
+                about_card1_text: 'ADEPR Mashenyi was founded in 2000 near Rusumo. Our church is close to the community, serving God in peace and love.',
+                about_card2_title: 'Our Mission',
+                about_card2_text: 'To spread the good news of Jesus Christ in the Rusumo area and to help the needy through church programs.',
+                about_card3_title: 'Our Beliefs',
+                about_card3_text: 'We believe in God the Father, Jesus Christ His Son, and the Holy Spirit. We follow Biblical teachings and the love of God.',
+                programs_title: 'Weekly Schedule',
+                programs_card1_title: 'Morning Prayers',
+                programs_card1_text: 'Monday - Friday: 5:00-6:00',
+                programs_card2_title: 'Evening Prayers',
+                programs_card2_text: 'Saturday: 18:00-20:00',
+                programs_card3_title: 'Main Service',
+                programs_card3_text: 'Sunday 9:00-12:00',
+                programs_card4_title: 'Helping the Needy',
+                programs_card4_text: 'Tuesday 15:00-17:00',
+                programs_card5_title: 'Youth',
+                programs_card5_text: 'Friday 17:00-20:00',
+                ministries_title: 'Church Ministries',
+                ministries_card1_title: 'Choir',
+                ministries_card1_text: 'Choir rehearsal: Sunday 15:00-16:00',
+                ministries_card2_title: 'Women',
+                ministries_card2_text: 'Women\'s program: Saturday 14:00-16:00',
+                ministries_card3_title: 'Men',
+                ministries_card3_text: 'Men\'s fellowship: Tuesday 18:00-20:00',
+                ministries_card4_title: 'Children',
+                ministries_card4_text: 'Sunday School: Sunday 10:00-11:30',
+                ministries_card5_title: 'Elders',
+                ministries_card5_text: 'Elders program: Thursday 14:00-16:00',
+                ministries_card6_title: 'Marriage & Counseling',
+                ministries_card6_text: 'Couples counseling: Monday 17:00-19:00',
+                location_title: 'Our Location',
+                map_name: 'ADEPR Mashenyi',
+                map_details: 'Gatumba To Rusumo<br>Gatumba, Rusumo',
+                info_address_title: 'Address',
+                info_address: 'Gatumba To Rusumo',
+                info_phone_title: 'Phone',
+                info_email_title: 'Email',
+                info_hours_title: 'Hours',
+                info_hours: 'Monday - Friday: 05:00 - 06:00<br>Sunday: 08:00 - 12:00',
+                contact_title: 'Contact Us',
+                contact_name: 'Your name',
+                contact_email: 'Your email',
+                contact_phone: 'Phone',
+                contact_reason: ['Reason for contacting','Baptism','Marriage','Wedding','Support','Problem','Other'],
+                contact_message: 'Your message',
+                contact_submit: 'Send message',
+                ai_title: 'AI Assistant - I\'m here to help 24/7!',
+                quick1: '⏰ Mass times',
+                quick2: '💒 Wedding',
+                quick3: '💧 Baptism',
+                quick4: '📍 Address',
+                quick5: '📅 Schedule',
+                quick6: '💰 Donate',
+                quick7: '🙏 Prayers',
+                ai_welcome: 'Hello! I am the AI Assistant of ADEPR Masyenyi. \nI can tell you about:\n• Mass times\n• Weddings and baptisms\n• All church programs\n• Our location (Gatumba, Rusumo)\n• Prayers\n• And much more!\n\nAsk me any question!',
+                ai_placeholder: 'Type your question here...',
+                ai_send: 'Send',
+                footer_church_name: 'ADEPR Masyenyi',
+                footer_motto: '✝️ "The love of God is our foundation"',
+                footer_address: '📍 Gatumba To Rusumo',
+                footer_contact: 'Contact',
+                footer_address2: '📍 Gatumba TO Rusumo',
+                footer_hours: '⏰ Mon-Fri: 8:00-17:00',
+                footer_quicklinks: 'Quick Links',
+                footer_about: 'About',
+                footer_programs: 'Programs',
+                footer_location: 'Location',
+                footer_contact_link: 'Contact',
+                footer_follow: 'Follow Us',
+                copyright: '© 2025 ADEPR Masyenyi - Rusumo - All rights reserved',
+                copyright_location: 'Gatumba to Rusumo ✝️',
+            },
+            fr: {
+                logo: 'ADEPR MASHENYI',
+                nav_home: 'Accueil',
+                nav_about: 'À propos',
+                nav_programs: 'Programmes',
+                nav_ministries: 'Ministères',
+                nav_location: 'Localisation',
+                nav_contact: 'Contact',
+                hero_title: 'ADEPR Mashenyi',
+                hero_subtitle: '"L\'amour de Dieu est notre fondement" - 1 Jean 4:16',
+                hero_btn1: 'En savoir plus',
+                hero_btn2: 'Contactez-nous',
+                hero_btn3: 'Demander à l\'IA',
+                about_title: 'À propos d\'ADEPR Mashenyi',
+                about_card1_title: 'Notre Histoire',
+                about_card1_text: 'ADEPR Mashenyi a été fondée en 2000 près de Rusumo. Notre église est proche de la communauté, servant Dieu dans la paix et l\'amour.',
+                about_card2_title: 'Notre Mission',
+                about_card2_text: 'Répandre la bonne nouvelle de Jésus-Christ dans la région de Rusumo et aider les nécessiteux à travers les programmes de l\'église.',
+                about_card3_title: 'Nos Croyances',
+                about_card3_text: 'Nous croyons en Dieu le Père, en Jésus-Christ son Fils, et au Saint-Esprit. Nous suivons les enseignements bibliques et l\'amour de Dieu.',
+                programs_title: 'Programme Hebdomadaire',
+                programs_card1_title: 'Prières du Matin',
+                programs_card1_text: 'Lundi - Vendredi: 5:00-6:00',
+                programs_card2_title: 'Prières du Soir',
+                programs_card2_text: 'Samedi: 18:00-20:00',
+                programs_card3_title: 'Service Principal',
+                programs_card3_text: 'Dimanche 9:00-12:00',
+                programs_card4_title: 'Aide aux Nécessiteux',
+                programs_card4_text: 'Mardi 15:00-17:00',
+                programs_card5_title: 'Jeunesse',
+                programs_card5_text: 'Vendredi 17:00-20:00',
+                ministries_title: 'Ministères de l\'Église',
+                ministries_card1_title: 'Chorale',
+                ministries_card1_text: 'Répétition de la chorale: Dimanche 15:00-16:00',
+                ministries_card2_title: 'Femmes',
+                ministries_card2_text: 'Programme des femmes: Samedi 14:00-16:00',
+                ministries_card3_title: 'Hommes',
+                ministries_card3_text: 'Réunion des hommes: Mardi 18:00-20:00',
+                ministries_card4_title: 'Enfants',
+                ministries_card4_text: 'École du Dimanche: Dimanche 10:00-11:30',
+                ministries_card5_title: 'Anciens',
+                ministries_card5_text: 'Programme des anciens: Jeudi 14:00-16:00',
+                ministries_card6_title: 'Mariage & Counseling',
+                ministries_card6_text: 'Counseling de couple: Lundi 17:00-19:00',
+                location_title: 'Notre Localisation',
+                map_name: 'ADEPR Mashenyi',
+                map_details: 'Gatumba To Rusumo<br>Gatumba, Rusumo',
+                info_address_title: 'Adresse',
+                info_address: 'Gatumba To Rusumo',
+                info_phone_title: 'Téléphone',
+                info_email_title: 'Email',
+                info_hours_title: 'Heures',
+                info_hours: 'Lundi - Vendredi: 05:00 - 06:00<br>Dimanche: 08:00 - 12:00',
+                contact_title: 'Contactez-nous',
+                contact_name: 'Votre nom',
+                contact_email: 'Votre email',
+                contact_phone: 'Téléphone',
+                contact_reason: ['Raison du contact','Baptême','Mariage','Noces','Soutien','Problème','Autre'],
+                contact_message: 'Votre message',
+                contact_submit: 'Envoyer le message',
+                ai_title: 'Assistant IA - Je suis là pour vous aider 24h/24 !',
+                quick1: '⏰ Heures de messe',
+                quick2: '💒 Mariage',
+                quick3: '💧 Baptême',
+                quick4: '📍 Adresse',
+                quick5: '📅 Programme',
+                quick6: '💰 Faire un don',
+                quick7: '🙏 Prières',
+                ai_welcome: 'Bonjour ! Je suis l\'assistant IA d\'ADEPR Masyenyi. \nJe peux vous renseigner sur :\n• Les heures de messe\n• Les mariages et baptêmes\n• Tous les programmes de l\'église\n• Notre localisation (Gatumba, Rusumo)\n• Les prières\n• Et bien plus encore !\n\nPosez-moi n\'importe quelle question !',
+                ai_placeholder: 'Tapez votre question ici...',
+                ai_send: 'Envoyer',
+                footer_church_name: 'ADEPR Masyenyi',
+                footer_motto: '✝️ "L\'amour de Dieu est notre fondement"',
+                footer_address: '📍 Gatumba To Rusumo',
+                footer_contact: 'Contact',
+                footer_address2: '📍 Gatumba TO Rusumo',
+                footer_hours: '⏰ Lun-Ven: 8:00-17:00',
+                footer_quicklinks: 'Liens rapides',
+                footer_about: 'À propos',
+                footer_programs: 'Programmes',
+                footer_location: 'Localisation',
+                footer_contact_link: 'Contact',
+                footer_follow: 'Suivez-nous',
+                copyright: '© 2025 ADEPR Masyenyi - Rusumo - Tous droits réservés',
+                copyright_location: 'Gatumba to Rusumo ✝️',
+            }
+        };
+
+        let currentLang = 'rw';
+
+        function switchLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.lang-btn[onclick="switchLanguage('${lang}')"]`).classList.add('active');
+            
+            // Update all elements with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') {
+                        if (el.placeholder !== undefined) {
+                            // handled by placeholder
+                        } else {
+                            el.innerText = translations[lang][key];
+                        }
+                    } else {
+                        el.innerText = translations[lang][key];
+                    }
+                }
+            });
+            // Update placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (translations[lang][key]) {
+                    el.placeholder = translations[lang][key];
+                }
+            });
+            // Update select options
+            document.querySelectorAll('select[data-i18n-options]').forEach(select => {
+                const key = select.getAttribute('data-i18n-options');
+                if (translations[lang][key]) {
+                    const options = translations[lang][key];
+                    select.querySelectorAll('option').forEach((opt, index) => {
+                        if (options[index]) opt.innerText = options[index];
+                    });
+                }
+            });
+        }
+
+        // Original functions
+        function showSection(sectionId) {
+            document.querySelectorAll('section[id]').forEach(section => {
+                section.style.display = 'none';
+            });
+            document.getElementById(sectionId).style.display = 'block';
+            document.querySelector('.nav-links').classList.remove('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+        document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert(translations[currentLang]['contact_submit'] || 'Murakoze kutwandikira! Tuzasubiza vuba.');
+            this.reset();
+        });
+        function openAI() {
+            showSection('contact');
+            setTimeout(() => {
+                document.getElementById('aiChat').scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+        const aiDatabase = {
+            'misa': '⏰ Ibihe bya Misa:\n\n• Ku Cyumweru (Misa nkuru): 9:00-12:00\n• Kuwa Mbere - Kuwa Gatanu (gitondo): 6:00-7:00\n• Kuwa Mbere - Kuwa Gatanu (nimugoroba): 18:00-19:00\n• Kuwa Gatandatu (gitondo): 7:00-8:00',
+            'ubukwe': '💒 Ubukwe muri ADEPR Masyenyi:\n\nIbyo gukora:\n1. Mubanza kwandikisha ukwezi kumwe mbere\n2. Muzanire ibyangombwa byanyu (ID, certificate)\n3. Mujye mu masomo y\'imyiteguro (4 lessons)\n\nAmafaranga: 150,000 RWF',
+            'kubatiza': '💧 Kubatiza:\n\nTuba dukubatiza ku Cyumweru cya mbere.\nIbyo gukora:\n1. Mwandikishe mu biro\n2. Muzane babyeyi babyeyi 2\n3. Mwitabire amasomo (Kuwa Gatatu 17:00)\n\nNi Ubuntu',
+            'ubushobozi': '💰 Gutanga ubushobozi:\n\n1. Mu biro bya Parishi\n2. Mobile Money: 0788888888\n3. Banki: Bank of Kigali: 0001234567\n\nIzina: ADEPR Masyenyi',
+            'address': '📍 Aho duherereye:\n\nADEPR Masyenyi, Rusumo\nHafi y\'uruganda rwa ngororero',
+            'telefoni': '📞 Umubare wacu:\n\nOffice: +250 788 888 888\nWhatsApp: +250 788 888 888',
+            'gahunda': '📅 Gahunda z\'icyumweru:\n\n✅ KU CYUMWERU: Misa 9:00-12:00, Abana 10:00\n✅ KUWA MBERE: Amasengesho 6:00, 18:00, Kwaya 16:00\n✅ KUWA KABIRI: Amasengesho 6:00, 18:00\n✅ KUWA GATATU: Amasengesho 6:00, Gutabara 15:00, Abagabo 18:00\n✅ KUWA GATANU: Amasengesho 6:00, Urubyiruko 17:00\n✅ KUWA GATANDATU: Amasengesho 7:00, Abagore 14:00',
+            'amasengesho': '🙏 Amasengesho:\n\nKu Gitondo: 6:00-7:00\nNimugoroba: 18:00-19:00\nKubarwayi: Ku Wa Gatatu 15:00',
+            'help': 'Nshobora kukubwira ibijyanye na: misa, ubukwe, kubatiza, ubushobozi, address, telefoni, gahunda, amasengesho'
+        };
+
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const message = input.value.trim();
+            
+            if (message === '') return;
+
+            addMessage(message, 'user');
+            input.value = '';
+
+            setTimeout(() => {
+                const response = getAIResponse(message);
+                addMessage(response, 'bot');
+            }, 500);
+        }
+
+        function askAI(question) {
+            addMessage(question, 'user');
+            setTimeout(() => {
+                const response = getAIResponse(question);
+                addMessage(response, 'bot');
+            }, 500);
+        }
+
+        function addMessage(text, sender) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.innerHTML = `<div class="message-content">${text.replace(/\n/g, '<br>')}</div>`;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function getAIResponse(input) {
+            input = input.toLowerCase();
+            
+            for (let key in aiDatabase) {
+                if (input.includes(key)) {
+                    return aiDatabase[key];
+                }
+            }
+
+            if (input.includes('mass') || input.includes('misa')) return aiDatabase['misa'];
+            if (input.includes('wedding') || input.includes('ubukwe')) return aiDatabase['ubukwe'];
+            if (input.includes('baptism') || input.includes('kubatiza')) return aiDatabase['kubatiza'];
+            if (input.includes('money') || input.includes('gutanga')) return aiDatabase['ubushobozi'];
+            if (input.includes('where') || input.includes('location') || input.includes('address') || input.includes('rusumo')) return aiDatabase['address'];
+            if (input.includes('phone') || input.includes('telefoni')) return aiDatabase['telefoni'];
+            if (input.includes('schedule') || input.includes('program') || input.includes('gahunda')) return aiDatabase['gahunda'];
+            if (input.includes('prayer') || input.includes('amasengesho')) return aiDatabase['amasengesho'];
+            if (input.includes('hello') || input.includes('hi') || input.includes('muraho')) {
+                return "Muraho! Ndi hano kugufasha. Wandike ikibazo cyawe (nka 'misa', 'ubukwe', 'address', etc.)";
+            }
+            return "Mbabarira, ntibyumvikana neza. Wandike 'help' ngo kugufasha.";
+        }
+    </script>
+
+
+website.html
+Displaying website.html.</body></html>
